@@ -298,25 +298,26 @@
 
     <section id="today">
       <h2>What the Fed just did today</h2>
-      <div class="pending">
-        <strong>Decision not yet published.</strong>
-        The official FOMC statement for the December 8–9, 2026 meeting is scheduled for release at <strong>2:00 PM ET on December 9, 2026</strong>. This page will be updated with the official wording and rate once it is live on federalreserve.gov. A press conference follows at 2:30 PM ET. December is a Summary of Economic Projections (“dot plot”) meeting.
+      <div class="callout">
+        <strong>Decision (Dec 9, 2026):</strong> The FOMC <strong>raised the target range by 1/4 percentage point to 4 to 4-1/4 percent</strong> (4.00%–4.25%), up from 3.75%–4.00%. The vote was <strong>12–0</strong> (unanimous, no dissents).
+        <p style="margin:12px 0 0">From the statement: <em>“The Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate.”</em> It added: <em>“Inflation remains elevated. Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal.”</em></p>
+        <p style="margin:12px 0 0"><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" rel="noopener" target="_blank">Read the official FOMC statement →</a></p>
       </div>
 
       <div class="rate-box">
         <div class="stat">
-          <div class="label">Rate going in</div>
-          <div class="value">3.75% – 4.00%</div>
-          <div class="sub">Target range in force since Oct 28, 2026</div>
+          <div class="label">New target range (Dec 9)</div>
+          <div class="value">4.00% – 4.25%</div>
+          <div class="sub">Raised +0.25 from 3.75%–4.00%</div>
         </div>
         <div class="stat">
-          <div class="label">Last decision (Oct 28)</div>
-          <div class="value">Held</div>
-          <div class="sub">10–2 vote · two dissenters preferred +0.25</div>
+          <div class="label">Today's decision (Dec 9)</div>
+          <div class="value">Hike +0.25</div>
+          <div class="sub">12–0 vote · unanimous, no dissents</div>
         </div>
       </div>
 
-      <p style="margin-top:14px">Earlier, on <strong>September 16, 2026</strong>, the Committee raised the target range by 1/4 percentage point <em>to</em> 3-3/4 to 4 percent (12–0 vote). On <strong>October 28, 2026</strong> it maintained that range (10–2). Lisa D. Cook and Beth M. Hammack dissented in October, preferring a 1/4-point increase.</p>
+      <p style="margin-top:14px">For context: on <strong>September 16, 2026</strong> the Committee raised the range by 1/4 point to 3-3/4 to 4 percent (12–0); on <strong>October 28, 2026</strong> it held that range (10–2, with two members preferring a hike). Today, <strong>December 9, 2026</strong>, it hiked again by 1/4 point to 4 to 4-1/4 percent (12–0).</p>
       <p style="margin-bottom:0;color:var(--muted);font-size:0.9rem">Figures above are from official Federal Reserve press releases. See Sources.</p>
     </section>
 
@@ -326,11 +327,11 @@
 
       <div class="calc-controls">
         <div>
-          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px">Scenario (default: hold — will be set to today's actual change once known)</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px">Scenario (default set to today's actual decision: a +0.25 hike)</div>
           <div class="scenario" role="group" aria-label="Rate change scenario">
             <button type="button" id="btn-cut" data-bp="-0.25">Cut −0.25</button>
-            <button type="button" id="btn-hold" data-bp="0" class="active-hold">Hold 0.00</button>
-            <button type="button" id="btn-hike" data-bp="0.25">Hike +0.25</button>
+            <button type="button" id="btn-hold" data-bp="0">Hold 0.00</button>
+            <button type="button" id="btn-hike" data-bp="0.25" class="active-hike">Hike +0.25</button>
           </div>
         </div>
 
@@ -391,18 +392,23 @@
           <div class="when" id="deploy-time">Dec 9, 2026 · 1:27 PM ET</div>
           <div class="what">Deployed to GitHub Pages under EmergentTechGroup.</div>
         </li>
+        <li>
+          <div class="when">Dec 9, 2026 · 2:01 PM ET</div>
+          <div class="what">Official FOMC decision pulled from federalreserve.gov (hike +0.25 to 4.00%–4.25%, 12–0). Section updated, calculator set to the real change, and redeployed.</div>
+        </li>
       </ul>
     </section>
 
     <section id="sources" class="sources">
       <h2>Sources</h2>
       <ul>
+        <li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" rel="noopener" target="_blank">FOMC statement, December 9, 2026</a> — raised the target range by 1/4 percentage point to 4 to 4-1/4 percent; 12–0 vote.</li>
         <li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" rel="noopener" target="_blank">FOMC meeting calendars</a> — Dec 8–9, 2026 listed; meetings with a Summary of Economic Projections are marked with an asterisk.</li>
         <li><a href="https://www.federalreserve.gov/newsevents/2026-december.htm" rel="noopener" target="_blank">Federal Reserve December 2026 calendar</a> — statement timing and Dec 9 press conference at 2:30 PM ET.</li>
         <li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm" rel="noopener" target="_blank">FOMC statement, October 28, 2026</a> — maintained target range at 3-3/4 to 4 percent; 10–2 vote; Cook and Hammack preferred +1/4 percentage point.</li>
         <li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm" rel="noopener" target="_blank">FOMC statement, September 16, 2026</a> — raised target range by 1/4 percentage point to 3-3/4 to 4 percent; 12–0 vote.</li>
       </ul>
-      <p style="margin-top:12px;margin-bottom:0;color:var(--muted);font-size:0.9rem">Today's December 9 decision is not yet published. This page will cite the official Dec 9 statement URL once it is released.</p>
+      <p style="margin-top:12px;margin-bottom:0;color:var(--muted);font-size:0.9rem">Figures and quotes are taken directly from official Federal Reserve press releases.</p>
     </section>
 
     <footer>
@@ -413,7 +419,7 @@
 
 <script>
 (function () {
-  var bp = 0;
+  var bp = 0.25;
   var buttons = {
     cut: document.getElementById('btn-cut'),
     hold: document.getElementById('btn-hold'),
