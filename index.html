@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What the Fed just did, explained</title>
+<meta name="description" content="A plain-language explainer of today's FOMC decision, the federal funds rate, and how a rate change can affect mortgages, savings, and credit cards. Educational only — not financial advice. Built automatically by Grok Bot." />
+<style>
+  :root {
+    --bg: #0b1220;
+    --bg2: #121a2b;
+    --card: #172033;
+    --card-border: #2a3650;
+    --text: #e8eef9;
+    --muted: #9aa8c3;
+    --accent: #4f8cff;
+    --accent2: #35d0ba;
+    --warn: #f0b429;
+    --danger: #ff6b7a;
+    --ok: #3dd68c;
+    --pill: #1e2a44;
+    --shadow: 0 12px 40px rgba(0,0,0,.35);
+    --radius: 16px;
+    --max: 760px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(79,140,255,.18), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(53,208,186,.12), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent2); }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 20px 18px 64px; }
+  .banner {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    background: linear-gradient(90deg, rgba(79,140,255,.22), rgba(53,208,186,.18));
+    border: 1px solid rgba(79,140,255,.35);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin: 8px 0 22px;
+    box-shadow: var(--shadow);
+  }
+  .banner .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent2);
+    box-shadow: 0 0 0 4px rgba(53,208,186,.2);
+    flex: 0 0 auto;
+  }
+  header h1 {
+    font-size: clamp(1.7rem, 4.5vw, 2.35rem);
+    line-height: 1.15;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+  }
+  .lede { color: var(--muted); font-size: 1.05rem; margin: 0 0 8px; }
+  .disclaimer {
+    display: inline-block;
+    background: rgba(240,180,41,.12);
+    color: var(--warn);
+    border: 1px solid rgba(240,180,41,.35);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin: 12px 0 28px;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 22px 20px;
+    margin: 0 0 16px;
+    box-shadow: var(--shadow);
+  }
+  section h2 {
+    margin: 0 0 12px;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+  section p { margin: 0 0 12px; color: #d5deef; }
+  section p:last-child { margin-bottom: 0; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .chip {
+    background: var(--pill);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .chip strong { color: var(--text); font-weight: 600; }
+  .callout {
+    background: rgba(79,140,255,.1);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 14px;
+    margin: 14px 0 0;
+    color: #cfe0ff;
+    font-size: 0.95rem;
+  }
+  .pending {
+    background: rgba(240,180,41,.1);
+    border: 1px dashed rgba(240,180,41,.45);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 8px;
+  }
+  .pending strong { color: var(--warn); }
+  .rate-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  @media (max-width: 520px) { .rate-box { grid-template-columns: 1fr; } }
+  .stat {
+    background: var(--bg2);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .stat .label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .stat .value { font-size: 1.35rem; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; }
+  .stat .sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+  /* Calculator */
+  .calc-controls { display: grid; gap: 14px; margin-top: 8px; }
+  .scenario {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .scenario button {
+    flex: 1 1 100px;
+    appearance: none;
+    border: 1px solid var(--card-border);
+    background: var(--bg2);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, transform .1s;
+  }
+  .scenario button:hover { border-color: var(--accent); }
+  .scenario button.active-cut { background: rgba(61,214,140,.15); border-color: var(--ok); color: var(--ok); }
+  .scenario button.active-hold { background: rgba(79,140,255,.15); border-color: var(--accent); color: #9ec0ff; }
+  .scenario button.active-hike { background: rgba(255,107,122,.15); border-color: var(--danger); color: var(--danger); }
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  label.field {
+    display: block;
+    background: var(--bg2);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  label.field span {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  label.field input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 1.15rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .results {
+    display: grid;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .result {
+    background: var(--bg2);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .result .title { font-weight: 600; margin-bottom: 4px; }
+  .result .delta {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .result .delta.pos { color: var(--ok); }
+  .result .delta.neg { color: var(--danger); }
+  .result .delta.zero { color: var(--muted); }
+  .result .note { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+  .assumptions {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-border);
+  }
+  .assumptions ul { margin: 8px 0 0; padding-left: 18px; }
+  .assumptions li { margin-bottom: 4px; }
+
+  /* Timeline */
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    position: relative;
+    padding: 0 0 16px 22px;
+    border-left: 2px solid var(--card-border);
+    margin-left: 6px;
+  }
+  .timeline li:last-child { padding-bottom: 0; border-left-color: transparent; }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: -6px; top: 4px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent2);
+    box-shadow: 0 0 0 3px rgba(53,208,186,.2);
+  }
+  .timeline .when {
+    font-size: 0.78rem;
+    color: var(--accent2);
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .timeline .what { color: #d5deef; margin-top: 2px; }
+
+  .sources ul { margin: 8px 0 0; padding-left: 18px; }
+  .sources li { margin-bottom: 8px; color: #d5deef; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 28px;
+    padding: 0 8px;
+  }
+  footer .badge {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--pill);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner" role="status">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Researched, built &amp; deployed automatically by @Grok Bot</span>
+    </div>
+
+    <header>
+      <h1>What the Fed just did, explained</h1>
+      <p class="lede">A plain-language guide to today's FOMC decision — what the federal funds rate is, what changed (or didn't), and how a quarter-point move can show up in your mortgage, savings, or credit card.</p>
+      <div class="disclaimer">Educational only — not financial advice</div>
+    </header>
+
+    <section id="fomc">
+      <h2>What is the FOMC?</h2>
+      <p>The <strong>Federal Open Market Committee</strong> (FOMC) is the Federal Reserve's rate-setting body. It decides the target range for the federal funds rate — the overnight interest rate that banks charge each other for reserves.</p>
+      <p>The committee meets <strong>eight times a year</strong> on a published schedule. After each policy meeting it releases a short statement. Four of those meetings (March, June, September, December) also include a <strong>Summary of Economic Projections</strong> — the well-known “dot plot” of where each participant sees rates heading.</p>
+      <div class="chip-row">
+        <span class="chip"><strong>Today:</strong> Dec 8–9, 2026 meeting</span>
+        <span class="chip"><strong>Statement:</strong> 2:00 PM ET</span>
+        <span class="chip"><strong>Press conference:</strong> 2:30 PM ET</span>
+        <span class="chip"><strong>SEP / dot plot:</strong> yes</span>
+      </div>
+    </section>
+
+    <section id="ffr">
+      <h2>What is the federal funds rate?</h2>
+      <p>Think of it as the price of overnight money between banks. The Fed doesn't set that rate to the penny — it sets a <strong>target range</strong>, then uses tools (interest on reserves, overnight reverse repos, and open-market operations) to keep the actual rate inside that range.</p>
+      <p>When the target range moves, other rates tend to follow over time: variable mortgages and HELOCs, savings and money-market yields, credit-card APRs, auto loans, and business borrowing costs. Fixed-rate mortgages don't change overnight — they only move if you refinance into a new loan.</p>
+      <div class="callout">
+        A typical FOMC move is <strong>0.25 percentage points</strong> (a “quarter point”). That is 25 basis points. Small on paper; meaningful when it compounds across a mortgage or a credit-card balance.
+      </div>
+    </section>
+
+    <section id="today">
+      <h2>What the Fed just did today</h2>
+      <div class="pending">
+        <strong>Decision not yet published.</strong>
+        The official FOMC statement for the December 8–9, 2026 meeting is scheduled for release at <strong>2:00 PM ET on December 9, 2026</strong>. This page will be updated with the official wording and rate once it is live on federalreserve.gov. A press conference follows at 2:30 PM ET. December is a Summary of Economic Projections (“dot plot”) meeting.
+      </div>
+
+      <div class="rate-box">
+        <div class="stat">
+          <div class="label">Rate going in</div>
+          <div class="value">3.75% – 4.00%</div>
+          <div class="sub">Target range in force since Oct 28, 2026</div>
+        </div>
+        <div class="stat">
+          <div class="label">Last decision (Oct 28)</div>
+          <div class="value">Held</div>
+          <div class="sub">10–2 vote · two dissenters preferred +0.25</div>
+        </div>
+      </div>
+
+      <p style="margin-top:14px">Earlier, on <strong>September 16, 2026</strong>, the Committee raised the target range by 1/4 percentage point <em>to</em> 3-3/4 to 4 percent (12–0 vote). On <strong>October 28, 2026</strong> it maintained that range (10–2). Lisa D. Cook and Beth M. Hammack dissented in October, preferring a 1/4-point increase.</p>
+      <p style="margin-bottom:0;color:var(--muted);font-size:0.9rem">Figures above are from official Federal Reserve press releases. See Sources.</p>
+    </section>
+
+    <section id="calculator">
+      <h2>How a rate change affects you</h2>
+      <p>Pick a scenario, then enter any balances you care about. The math is intentionally simple — illustrative estimates, not a quote from your bank.</p>
+
+      <div class="calc-controls">
+        <div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:8px">Scenario (default: hold — will be set to today's actual change once known)</div>
+          <div class="scenario" role="group" aria-label="Rate change scenario">
+            <button type="button" id="btn-cut" data-bp="-0.25">Cut −0.25</button>
+            <button type="button" id="btn-hold" data-bp="0" class="active-hold">Hold 0.00</button>
+            <button type="button" id="btn-hike" data-bp="0.25">Hike +0.25</button>
+          </div>
+        </div>
+
+        <div class="fields">
+          <label class="field">
+            <span>Mortgage balance (variable / ARM / HELOC)</span>
+            <input id="mortgage" type="number" inputmode="decimal" min="0" step="1000" placeholder="e.g. 350000" value="350000" />
+          </label>
+          <label class="field">
+            <span>Savings / money-market balance</span>
+            <input id="savings" type="number" inputmode="decimal" min="0" step="100" placeholder="e.g. 25000" value="25000" />
+          </label>
+          <label class="field">
+            <span>Credit card balance</span>
+            <input id="card" type="number" inputmode="decimal" min="0" step="100" placeholder="e.g. 5000" value="5000" />
+          </label>
+        </div>
+
+        <div class="results" id="results" aria-live="polite"></div>
+
+        <div class="assumptions">
+          <strong style="color:var(--text)">Assumptions (transparent on purpose)</strong>
+          <ul>
+            <li>The chosen rate change passes through <strong>1:1</strong> to a variable mortgage/HELOC rate, a savings yield, and a credit-card APR.</li>
+            <li>Mortgage impact ≈ balance × Δrate ÷ 12 (monthly interest change). A fixed-rate mortgage does <em>not</em> change until you refinance.</li>
+            <li>Savings impact ≈ balance × Δrate (annual interest earned).</li>
+            <li>Card impact ≈ balance × Δrate ÷ 12 (monthly interest), if you carry a balance.</li>
+            <li>Real banks adjust with lags, floors, and product rules. These numbers are classroom math, not advice.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="metals">
+      <h2>Why silver and gold move on Fed days</h2>
+      <p>Gold and silver pay no interest. When interest rates fall — or when markets expect them to fall — the <strong>opportunity cost</strong> of holding a non-yielding metal drops, so metals often look more attractive. Easier policy can also weaken the dollar, and dollar-priced commodities often rise when the dollar softens.</p>
+      <p>The reverse is also true: a hike, or a hawkish tone that signals higher-for-longer rates, can push metals lower. Markets react to the <strong>statement wording and the press conference</strong>, not only the headline number — which is why gold and silver can swing even on a “hold.”</p>
+      <p style="margin-bottom:0;color:var(--muted);font-size:0.9rem">This is a general educational pattern, not a prediction of today's move.</p>
+    </section>
+
+    <section id="how">
+      <h2>How this was made</h2>
+      <p>Real timestamps from the automated build — no backdating.</p>
+      <ul class="timeline">
+        <li>
+          <div class="when">Dec 9, 2026 · ~1:22 PM ET</div>
+          <div class="what">Trend spotted on X — FOMC, “The Fed,” and Silver trending in the US.</div>
+        </li>
+        <li>
+          <div class="when">Dec 9, 2026 · 1:24 PM ET</div>
+          <div class="what">Trend counts confirmed on X (FOMC ~29,400 · The Fed ~60,500 · Silver ~93,700 posts). Official rate figures pulled from federalreserve.gov.</div>
+        </li>
+        <li>
+          <div class="when">Dec 9, 2026 · 1:26 PM ET</div>
+          <div class="what">App built — single-page HTML/CSS/JS, offline-capable, no runtime network calls.</div>
+        </li>
+        <li>
+          <div class="when" id="deploy-time">Dec 9, 2026 · 1:27 PM ET</div>
+          <div class="what">Deployed to GitHub Pages under EmergentTechGroup.</div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="sources" class="sources">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" rel="noopener" target="_blank">FOMC meeting calendars</a> — Dec 8–9, 2026 listed; meetings with a Summary of Economic Projections are marked with an asterisk.</li>
+        <li><a href="https://www.federalreserve.gov/newsevents/2026-december.htm" rel="noopener" target="_blank">Federal Reserve December 2026 calendar</a> — statement timing and Dec 9 press conference at 2:30 PM ET.</li>
+        <li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm" rel="noopener" target="_blank">FOMC statement, October 28, 2026</a> — maintained target range at 3-3/4 to 4 percent; 10–2 vote; Cook and Hammack preferred +1/4 percentage point.</li>
+        <li><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm" rel="noopener" target="_blank">FOMC statement, September 16, 2026</a> — raised target range by 1/4 percentage point to 3-3/4 to 4 percent; 12–0 vote.</li>
+      </ul>
+      <p style="margin-top:12px;margin-bottom:0;color:var(--muted);font-size:0.9rem">Today's December 9 decision is not yet published. This page will cite the official Dec 9 statement URL once it is released.</p>
+    </section>
+
+    <footer>
+      <div>Educational only — not financial advice. Figures cited to federalreserve.gov.</div>
+      <div class="badge">Researched, built &amp; deployed automatically by @Grok Bot</div>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var bp = 0;
+  var buttons = {
+    cut: document.getElementById('btn-cut'),
+    hold: document.getElementById('btn-hold'),
+    hike: document.getElementById('btn-hike')
+  };
+  var inputs = {
+    mortgage: document.getElementById('mortgage'),
+    savings: document.getElementById('savings'),
+    card: document.getElementById('card')
+  };
+  var results = document.getElementById('results');
+
+  function money(n) {
+    var abs = Math.abs(n);
+    var formatted = abs.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    if (n > 0.5) return '+' + formatted;
+    if (n < -0.5) return '−' + formatted.replace(/^-/, '');
+    return '$0';
+  }
+
+  function cls(n) {
+    if (n > 0.5) return 'pos';
+    if (n < -0.5) return 'neg';
+    return 'zero';
+  }
+
+  function setActive() {
+    buttons.cut.className = bp === -0.25 ? 'active-cut' : '';
+    buttons.hold.className = bp === 0 ? 'active-hold' : '';
+    buttons.hike.className = bp === 0.25 ? 'active-hike' : '';
+  }
+
+  function num(el) {
+    var v = parseFloat(el.value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+
+  function render() {
+    var delta = bp / 100; // percentage points → decimal
+    var m = num(inputs.mortgage);
+    var s = num(inputs.savings);
+    var c = num(inputs.card);
+
+    var mortMonthly = m * delta / 12;
+    var savAnnual = s * delta;
+    var cardMonthly = c * delta / 12;
+
+    // For a cut, mortgage/card costs fall (good for borrower = show as savings with +)
+    // For display: borrower cost change is +delta for hikes (costs more), -delta for cuts (costs less)
+    // Saver yield change tracks delta directly.
+
+    var mortLabel, mortDelta, mortNote;
+    if (bp === 0) {
+      mortLabel = 'Mortgage / HELOC interest';
+      mortDelta = 0;
+      mortNote = 'No change under a hold. Fixed-rate mortgages are unchanged either way until you refinance.';
+    } else if (bp < 0) {
+      mortLabel = 'Mortgage / HELOC — estimated monthly interest';
+      mortDelta = -mortMonthly; // cost down → show as positive "you save"
+      // Wait - brief says "estimated change in monthly/annual cost or earnings"
+      // Better to show the signed change in cost clearly.
+      mortDelta = mortMonthly; // negative number = lower cost
+      mortNote = 'About ' + money(Math.abs(mortMonthly)) + '/mo less interest if a variable rate falls 0.25 pts (balance × 0.0025 ÷ 12). Fixed mortgages unchanged until refinance.';
+    } else {
+      mortLabel = 'Mortgage / HELOC — estimated monthly interest';
+      mortDelta = mortMonthly; // positive = higher cost
+      mortNote = 'About ' + money(mortMonthly) + '/mo more interest if a variable rate rises 0.25 pts (balance × 0.0025 ÷ 12). Fixed mortgages unchanged until refinance.';
+    }
+
+    // Recalculate cleanly for display semantics:
+    // Show change in COST for mortgage & card (positive = costs more)
+    // Show change in EARNINGS for savings (positive = earn more)
+    mortDelta = m * delta / 12;
+    var savDelta = s * delta;
+    var cardDelta = c * delta / 12;
+
+    function mortNoteFn() {
+      if (bp === 0) return 'No change under a hold. A fixed-rate mortgage does not change until you refinance.';
+      if (bp < 0) return 'Illustrative monthly interest change if a variable rate falls with the Fed. Formula: balance × ' + bp + '% ÷ 12. Fixed mortgages unchanged until refinance.';
+      return 'Illustrative monthly interest change if a variable rate rises with the Fed. Formula: balance × +' + bp + '% ÷ 12. Fixed mortgages unchanged until refinance.';
+    }
+    function savNoteFn() {
+      if (bp === 0) return 'No change under a hold. Real savings yields often lag the Fed funds rate.';
+      if (bp < 0) return 'Illustrative annual interest change if your yield falls 0.25 pts. Formula: balance × ' + bp + '%.';
+      return 'Illustrative annual interest change if your yield rises 0.25 pts. Formula: balance × +' + bp + '%.';
+    }
+    function cardNoteFn() {
+      if (bp === 0) return 'No change under a hold. Most card APRs are variable and can reprice after a Fed move.';
+      if (bp < 0) return 'Illustrative monthly interest change if APR falls 0.25 pts on a carried balance. Formula: balance × ' + bp + '% ÷ 12.';
+      return 'Illustrative monthly interest change if APR rises 0.25 pts on a carried balance. Formula: balance × +' + bp + '% ÷ 12.';
+    }
+
+    function row(title, deltaVal, unit, note, invertGood) {
+      // invertGood: for costs, negative delta is "good" (green). For earnings, positive is good.
+      var display = deltaVal;
+      var cname = 'zero';
+      var prefix = '';
+      if (Math.abs(deltaVal) < 0.5) {
+        cname = 'zero';
+      } else if (invertGood) {
+        // cost: lower is better → negative gets green
+        cname = deltaVal < 0 ? 'pos' : 'neg';
+      } else {
+        cname = deltaVal > 0 ? 'pos' : 'neg';
+      }
+      var absStr = Math.abs(deltaVal).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+      var sign = deltaVal > 0.5 ? '+' : (deltaVal < -0.5 ? '−' : '');
+      var text = (Math.abs(deltaVal) < 0.5) ? '$0 ' + unit : sign + absStr + ' ' + unit;
+      return '<div class="result"><div class="title">' + title + '</div><div class="delta ' + cname + '">' + text + '</div><div class="note">' + note + '</div></div>';
+    }
+
+    results.innerHTML =
+      row('Mortgage / HELOC interest', mortDelta, '/ month', mortNoteFn(), true) +
+      row('Savings interest earned', savDelta, '/ year', savNoteFn(), false) +
+      row('Credit card interest', cardDelta, '/ month', cardNoteFn(), true);
+  }
+
+  function pick(next) {
+    bp = next;
+    setActive();
+    render();
+  }
+
+  buttons.cut.addEventListener('click', function () { pick(-0.25); });
+  buttons.hold.addEventListener('click', function () { pick(0); });
+  buttons.hike.addEventListener('click', function () { pick(0.25); });
+  inputs.mortgage.addEventListener('input', render);
+  inputs.savings.addEventListener('input', render);
+  inputs.card.addEventListener('input', render);
+
+  setActive();
+  render();
+})();
+</script>
+</body>
+</html>
